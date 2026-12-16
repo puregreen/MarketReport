@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=850, user-scalable=yes">
+<title>📊 マーケットレポート - 2026年12月16日</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+</head>
+
+<body>
+
+<div class="report-wrapper">
+    <div class="top-nav">
+        <a href="index.html" class="back-link">← インデックス(目次)に戻る</a>
+        <button class="btn-save" onclick="saveAsImage()">📷 レポートを画像として保存</button>
+    </div>
+
+    <div class="report-card" style="border: 2px solid #e74c3c; background-color: #fffaf9; margin-bottom: 20px; display: block; text-decoration: none; padding: 15px; border-radius: 8px;">
+        <div class="date-badge" style="background-color: #c0392b; color: white; padding: 3px 8px; border-radius: 4px; display: inline-block; font-size: 12px; margin-bottom: 5px;">12月16日 (ドル円162.04円突破・米中半導体協力合意で株急反発・今夜米小売＆PMI)</div>
+        <div class="report-info">
+            <div class="report-title" style="color: #c0392b; font-weight: bold; font-size: 16px;">🚨 【特報】NYダウ786ドル安（5日続落）から一転、米中「半導体分野での協力合意」報道で日経平均が1400円安から劇的V字回復！ドル円は162.04円突破、今夜は米小売売上高＆欧米PMI速報値</div>
+            <p class="report-summary" style="color: #333; font-size: 13px; margin-top: 5px;">本日の金融市場は、昨夜の米株5日続落を受けた「朝のパニック安（日経平均一時1,400円近く下落・57,000円割れ）」から、午後の「米中首脳会談での半導体協力合意・トランプ米大統領の対中半導体輸出増発言」による劇的なリスクオンV字回復へと空気が一変しています。昨夜（15日）のNY市場では、米11月生産者物価指数（PPI）で食品・エネルギー除くコア指数が前月比+0.4%（予想+0.2%）と上振れし、ウィリアムズNY連銀総裁が「2027年にはさらなる引き締めが必要になる可能性」「インフレ率が2%目標に達するのは2029年と予想」「AIブームに起因するインフレ圧力は持続的」と発言。さらに「中国向けAI半導体の出荷停止」報道でエヌビディアが-3.56%と年初来安値を更新したことで、ダウ採用全30銘柄およびS&amp;P500全11セクターが下落し、NYダウは786.04ドル安（5日続落・年初来マイナス転落）と急落しました。これを受けた本日の東京株式市場は寄り付きから急落し、豪ドル円も一時103.85円と年初来安値を更新しましたが、ランチタイムに日経平均先物へ米系ヘッジファンドのまとまった買いが流入したのに続き、13時過ぎに「米中首脳会談で半導体分野の協力で合意」「トランプ米大統領：米国は中国への半導体輸出をさらに増やす用意がある」と報じられたことで相場が急反転。後場の日経平均は一時プラス圏を回復し（JP225は+1.45%の58,080円台）、時間外の米ナスダック100先物も+1.26%へ急伸しています。為替市場では時間外の米10年債利回り反発と株高を追い風にドル独歩高（DXY 106.01）が再燃し、ドル円は162.00円の本日NYカットOPを上抜けて一時162.04円（現在162.025円）に到達しました。今夜は16時の英11月CPI、17時30分〜23時45分の独・ユーロ圏・英・米12月PMI速報値ラッシュ、22時30分の米11月小売売上高、23時のボウマンFRB副議長講演、そして明日17〜18日の中銀スーパーウィーク（ECB・BOE・日銀会合）を控えた急変動に最大級の警戒が必要です。</p>
+        </div>
+    </div>
+
+    <div class="link-section">
+        <div class="link-card"><a href="exness_intro.html" class="link-btn exness">Exness</a><div class="link-desc">無制限レバレッジと圧倒的約定力。プロに選ばれる極狭スプレッド。</div></div>
+        <div class="link-card"><a href="axi_intro.html" class="link-btn axi">Axi</a><div class="link-desc">プロップファームへの登竜門。老舗ならではの約定力。</div></div>
+    </div>
+
+    <div class="tradingview-widget-container" style="margin-bottom: 25px;">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js">
+      {
+      "symbols": [
+        { "proName": "CAPITALCOM:DXY", "title": "DXY" },
+        { "proName": "OANDA:SPX500USD", "title": "S&P 500" },
+        { "proName": "OANDA:US30USD", "title": "US 30" },
+        { "proName": "OANDA:NAS100USD", "title": "US 100" },
+        { "proName": "OANDA:JP225YJPY", "title": "Nikkei 225" },
+        { "proName": "OANDA:XAUUSD", "title": "Gold" },
+        { "proName": "OANDA:WTICOUSD", "title": "WTI Oil" },
+        { "proName": "OANDA:USDJPY", "title": "USD/JPY" },
+        { "proName": "OANDA:EURUSD", "title": "EUR/USD" },
+        { "proName": "BITSTAMP:BTCUSD", "title": "Bitcoin" }
+      ],
+      "showSymbolLogo": true, "colorTheme": "light", "isTransparent": false, "displayMode": "adaptive", "locale": "ja"
+      }</script>
+    </div>
+
+    <div class="a4-container" id="report-content">
+        <div style="text-align: right; font-size: 12px; color: #7f8c8d;">発行日: 2026年12月16日 15:30現在</div>
+        
+        <h1>📊 マーケットレポート</h1>
+
+        <div class="emergency-box" style="border-left-color: #c0392b; background-color: #fffaf9;">
+            <div class="emergency-title" style="color: #c0392b;">【📌 市場概況まとめ】</div>
+            <p style="margin: 0; font-size: 14px; font-weight: bold;">
+                本日は、「昨夜のNYダウ786ドル安（5日続落）を受けた朝の急落からの、米中『半導体協力合意』報道による日米株の劇的なV字急反発」と「ドル指数106台定着・ドル円162.04円突破」が市場の主役となっています。<br>
+                昨夜のNY市場では米11月コアPPI前月比上振れ（+0.4%）とエヌビディア中国向け出荷停止報道で全セクターが下落し、安全資産の米国債買いから米10年債利回りは4.83%へ低下。本日の東京朝方も日経平均が一時1,400円近く下落して56,800円台まで沈み、豪ドル円は年初来安値（103.85円）を更新しました。<br>
+                しかしランチタイムの米系HF買いに続き、13時過ぎに「トランプ米大統領が中国への半導体輸出をさらに増やす用意があると表明、米中首脳会談で半導体分野の協力で合意（新華社）」と伝わると、日経平均は一時プラス圏へ急浮上（JP225 +1.45%）、米ナスダック100先物も+1.26%へ急伸しました。<br>
+                為替市場ではウィリアムズNY連銀総裁の2027年追加引き締め発言や株高・米金利持ち直しを受けてドル買いが再燃し、ドル円は161.69円から「162.04円」へ上昇（現在162.025円）。今夜は16時の英11月CPI、17時30分以降の独・ユーロ圏・英・米12月PMI速報値、22時30分の米11月小売売上高、23時のボウマンFRB副議長講演に注目が集まります。
+            </p>
+        </div>
+
+        <h2>【📈 主要銘柄の見通し（サマリー）】</h2>
+        <div style="text-align: right; font-size: 11px; color: #7f8c8d; margin-bottom: 5px;">※2026年12月16日 15:30現在 (行をタップで詳細へジャンプ)</div>
+        <table class="summary-detail-table" style="width: 100%;">
+            <colgroup>
+                <col style="width: 14%;"><col style="width: 16%;"><col style="width: 12%;"><col style="width: 14%;"><col style="width: 22%;"><col style="width: 22%;">
+            </colgroup>
+            <thead>
+                <tr><th>銘柄</th><th>見通し</th><th>日%</th><th>現在値※</th><th>サポート①/②</th><th>レジスタンス①/②</th></tr>
+            </thead>
+            <tbody>
+                <tr onclick="location.href='#detail-dxy'"><td>🇺🇸 DXY</td><td class="view-bullish">🔵⬆️ 106台定着</td><td class="val-pos">+0.18%</td><td>106.017</td><td>105.60 / 105.20</td><td>106.30 / 106.70</td></tr>
+                <tr onclick="location.href='#detail-us500'"><td>🇺🇸 US500</td><td class="view-bullish">🔵⬆️ 米中合意で反発</td><td class="val-pos">+0.71%</td><td>6,940.61</td><td>6,880.0 / 6,820.0</td><td>7,000.0 / 7,050.0</td></tr>
+                <tr onclick="location.href='#detail-us30'"><td>🇺🇸 US30</td><td class="view-neutral">🟡➡️ 5日続落後反発</td><td class="val-pos">+0.44%</td><td>47,878.5</td><td>47,500.0 / 47,200.0</td><td>48,200.0 / 48,500.0</td></tr>
+                <tr onclick="location.href='#detail-ustec'"><td>💻 USTEC</td><td class="view-bullish">🔵⬆️ 半導体合意急伸</td><td class="val-pos">+1.26%</td><td>26,021.08</td><td>25,650.0 / 25,300.0</td><td>26,300.0 / 26,600.0</td></tr>
+                <tr onclick="location.href='#detail-jp225'"><td>🇯🇵 JP225</td><td class="view-bullish">🔵⬆️ 1400円安からV字</td><td class="val-pos">+1.45%</td><td>58,080.9</td><td>57,480.0 / 56,800.0</td><td>58,500.0 / 58,900.0</td></tr>
+                <tr onclick="location.href='#detail-xauusd'"><td>🥇 XAUUSD</td><td class="view-bearish">🔴⬇️ ドル高で反落</td><td class="val-neg">-0.36%</td><td>3,681.481</td><td>3,650.0 / 3,610.0</td><td>3,738.0 / 3,770.0</td></tr>
+                <tr onclick="location.href='#detail-usoil'"><td>🛢️ USOIL</td><td class="view-neutral">🟡➡️ 76ドル台小戻し</td><td class="val-pos">+0.61%</td><td>76.007</td><td>75.000 / 74.000</td><td>77.500 / 78.500</td></tr>
+                <tr onclick="location.href='#detail-eurusd'"><td>🇪🇺 EURUSD</td><td class="view-bearish">🔴⬇️ 1.0740ドル攻防</td><td class="val-neg">-0.18%</td><td>1.07395</td><td>1.07220 / 1.06630</td><td>1.07800 / 1.08100</td></tr>
+                <tr onclick="location.href='#detail-gbpusd'"><td>🇬🇧 GBPUSD</td><td class="view-bearish">🔴⬇️ 英CPI控え軟調</td><td class="val-neg">-0.19%</td><td>1.28154</td><td>1.28000 / 1.27890</td><td>1.28700 / 1.29380</td></tr>
+                <tr onclick="location.href='#detail-usdjpy'"><td>🇯🇵 USDJPY</td><td class="view-bullish">🔵⬆️ 162円突破攻防</td><td class="val-pos">+0.14%</td><td>162.025</td><td>161.60 / 161.15</td><td>162.20 / 162.50</td></tr>
+                <tr onclick="location.href='#detail-audusd'"><td>🇦🇺 AUDUSD</td><td class="view-bearish">🔴⬇️ 0.6410ドル防衛</td><td class="val-neg">-0.19%</td><td>0.64175</td><td>0.64100 / 0.63910</td><td>0.64500 / 0.64750</td></tr>
+                <tr onclick="location.href='#detail-btcusd'"><td>🅑 BTCUSD</td><td class="view-neutral">🟡➡️ 4.4万ドル台小反発</td><td class="val-pos">+0.42%</td><td>44,432.32</td><td>43,500.00 / 42,000.00</td><td>45,500.00 / 47,000.00</td></tr>
+            </tbody>
+        </table>
+
+        <h2>【🔥 通貨・銘柄 24時間強弱メーター (対USD)】</h2>
+        <div class="strength-meter-box">
+            <div class="strength-header">
+                <div class="strength-title">主要8通貨 ＋ XAU ＋ BTC</div>
+                <button id="updateBtn" class="update-btn" onclick="fetchAndRenderData()">🔄 最新データ取得</button>
+            </div>
+            <div id="statusText" class="status-text">データを取得待機中...</div>
+            <div id="api-chart-container"></div>
+            <p style="font-size: 12px; color: #7f8c8d; text-align: center; margin-top: 10px;">※ウィリアムズNY連銀総裁の2027年追加引き締め発言や時間外の米長期金利上昇を背景に、米ドル（USD）が主要通貨すべてに対して全面高（DXY 106.01）となっています。ゴールド（XAU）はドル高と株反発で反落し、ビットコイン（BTC）と原油（USOIL）はリスクオンの波及で小幅に反発しています。</p>
+        </div>
+
+        <h2>【💪 法定通貨 強弱（ヒートマップ）】</h2>
+        <div class="tradingview-widget-container" style="margin-bottom:20px;">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-forex-cross-rates.js">
+          { "width": "100%", "height": 350, "currencies": ["EUR","USD","JPY","GBP","CHF","AUD","CAD","NZD"], "isTransparent": false, "colorTheme": "light", "locale": "ja" }</script>
+        </div>
+
+        <h2>【🪙 暗号資産 強弱（ヒートマップ）】</h2>
+        <div class="tradingview-widget-container" style="margin-bottom:20px;">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-crypto-coins-heatmap.js">
+          { "dataSource": "Crypto", "blockSize": "market_cap_calc", "blockColor": "change", "locale": "ja", "symbolUrl": "", "colorTheme": "light", "hasTopBar": false, "isDataSetEnabled": false, "isZoomEnabled": true, "hasSymbolTooltip": true, "width": "100%", "height": 350 }</script>
+        </div>
+
+        <h2>【📉 恐怖指数 (VIX) 動向】</h2>
+        <div class="asset-dashboard" style="margin-bottom:20px;">
+            <div class="asset-info-col">
+                <p class="asset-description">昨夜の米国市場では米コアPPI上振れとエヌビディア中国向け出荷停止報道でダウ全30銘柄・S&amp;P500全11セクターが下落し、VIX指数は上昇しました。しかし本日午後の「米中首脳会談での半導体分野協力合意」「トランプ大統領の対中半導体輸出増の用意」との報道、さらに米系HFによる日経平均先物買い戻しを受けて投資家心理が急激に改善し、リスクオフの緊張感は一旦大きく和らいでいます。</p>
+            </div>
+            <div class="asset-meter-col">
+                <div class="tradingview-widget-container">
+                  <div class="tradingview-widget-container__widget"></div>
+                  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js">
+                  { "symbol": "CAPITALCOM:VIX", "width": "100%", "height": "220", "locale": "ja", "dateRange": "1M", "colorTheme": "light", "isTransparent": true, "autosize": false }</script>
+                </div>
+            </div>
+        </div>
+
+        <h2>【🗣️ 本日の要人発言・ニュースハイライト】</h2>
+        <div class="box-warning" style="background-color: #fffaf9; border-left: 5px solid #c0392b; padding: 15px; margin-bottom: 20px; font-size: 13.5px; line-height: 1.6;">
+            <ul style="margin: 0; padding-left: 20px;">
+                <li><span style="color:#c0392b; font-weight:bold;">米中首脳会談で「半導体分野での協力合意」＆トランプ氏「対中半導体輸出増の用意」：</span> 本日13時過ぎ、中国・新華社は米中首脳会談で重要なコンセンサスに到達し「半導体分野での協力で合意した」と報道。習近平国家主席は「今年は米中関係における歴史的かつ画期的な年」と述べ、トランプ米大統領も「米国は中国への半導体輸出をさらに増やす用意がある」「AIを過度に規制しようとする世界的な動きを断固拒否」と発言したことで、日米株価指数先物が急反発しました。</li>
+                <li><span style="color:#d35400; font-weight:bold;">ウィリアムズNY連銀総裁「2027年にさらなる引き締め必要の可能性・2%達成は2029年」：</span> 今朝3時過ぎの講演でウィリアムズNY連銀総裁は「AIブームに起因するインフレ圧力は明らかに持続的」「現在、AIによる典型的な需要ショックに直面している」「インフレ率が2%目標に達するのは2029年と予想」「2027年にはさらなる引き締めが必要になる可能性」と踏み込みました。FedWatchでは来年1月利上げ確率が81.5%、3月の連続利上げ確率が53.7%と高止まりしています。</li>
+                <li><span style="color:#2980b9; font-weight:bold;">中国の米国債保有額が2008年7月以来の低水準・日本は6カ月ぶり増加：</span> 米財務省発表の10月対米証券投資統計で、海外勢の米国債保有額は9兆3,260億ドルへ増加（最大保有国の日本は前月比約3%増の1兆940億ドルと6カ月ぶり増）。一方、中国は5カ月連続減の5,587億ドル（前年比約19%減）と2008年7月以来の低水準となりました（取引ベースでは海外勢は米国債を228億ドル売り越し）。</li>
+                <li><span style="color:#27ae60; font-weight:bold;">アンソロピックがDC企業の利払い一部負担・オラクル急伸・マックレム加中銀総裁のAI警告：</span> 昨夜の米株では好決算のオラクルが+9.86%急伸した一方、アンソロピックがデータセンター企業の利払いを一部負担する異例の措置が報じられ、マックレム加中銀総裁は「AIファイナンスの脆弱性は市場調整を増幅させる可能性」「ハイテク企業の債務はバランスシートから外れるケースが増えている」と警鐘を鳴らしました。またトランプ氏はトルコへのF-35S配備決定も明らかにしています。</li>
+            </ul>
+        </div>
+
+        <h2>【🔔 市場イベントハイライト】</h2>
+        <ul style="font-size: 13.5px; margin-bottom: 25px; line-height: 1.8;">
+            <li><span style="color:#c0392b; font-weight:bold;">本日16:00 英11月消費者物価指数（CPI）・RPI・PPI ＆ 17:30〜18:30 独・欧・英12月PMI速報値：</span> まもなく16時に発表される英11月CPI（予想前年比+3.7%、コア前年比+2.9%）は、明日17日の英中銀（BOE）金融政策発表前の最終確認材料です。続いて17時30分以降の独・ユーロ圏・英の12月PMI速報値、さらにスウェーデン中銀政策金利（予想2.00%据え置き）が欧州通貨の方向性を左右します。</li>
+            <li><span style="color:#e67e22; font-weight:bold;">今夜22:30 米11月小売売上高（★★★★★）＆ 23:15 米11月鉱工業生産・23:45 米12月PMI速報値（★★★★★）：</span> 今夜は米国の個人消費と景気モメンタムを測る超重要指標が連続します。11月小売売上高は前月比0.0%（自動車除くコア-0.1%）と減速予想ですが、強い結果となれば来年1月・3月のFRB連続利上げ観測が一段と強まり、ドル円が162.20円のストップロスを巻き込んで急伸するリスクがあります。</li>
+            <li><span style="color:#2980b9; font-weight:bold;">今夜23:00 ボウマンFRB副議長講演 ＆ 明日17〜18日の中銀スーパーウィーク（ECB・BOE・日銀会合）：</span> 23時のボウマンFRB副議長講演（質疑応答あり）、深夜0時30分の米週間石油在庫統計を通過すると、明日17日（木）にはNZ GDP・豪雇用統計・ECB理事会・BOE政策金利、そして17〜18日の日銀金融政策決定会合（0.25%利上げ織り込み済み）という最大のイベント群へ突入します。</li>
+        </ul>
+
+        <h2>【📅 経済指標カレンダー - 前営業日（12月15日）】</h2>
+        <table class="calendar-table" style="width: 100%;">
+            <colgroup><col style="width:10%"><col style="width:6%"><col style="width:38%"><col style="width:20%"><col style="width:13%"><col style="width:13%"></colgroup>
+            <thead>
+                <tr><th>時刻</th><th>国</th><th>指標名</th><th>結果(予想)</th><th>前回</th><th>前回変動幅</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>11:00</td><td>🇨🇳</td><td>中 小売売上高 / 鉱工業生産指数 11月 [前年比]</td><td><span style="color:#c0392b; font-weight:bold;">0.5% / 4.6%</span> (0.9% / 5.2%)</td><td>0.4% / 4.8%</td><td><span style="color:#2980b9; font-weight:bold;">+6.3 pips</span></td></tr>
+                <tr><td>16:00</td><td>🇩🇪</td><td>独 卸売物価指数(WPI) 11月 [前月比/前年比]</td><td><span style="color:#c0392b; font-weight:bold;">-0.4% / 8.0%</span> (---)</td><td>0.4% / 8.8%</td><td><span style="color:#2980b9; font-weight:bold;">+5.9 pips</span></td></tr>
+                <tr><td>16:00</td><td>🇬🇧</td><td>英 ILO失業率 10月 / 失業保険申請件数 11月</td><td><span style="color:#c0392b; font-weight:bold;">4.7%</span> (4.6%) / 1.65万件</td><td>4.6% / -0.03万件</td><td><span style="color:#c0392b; font-weight:bold;">-5.9 pips</span></td></tr>
+                <tr><td>17:00</td><td>🇿🇦</td><td>南ア 消費者物価指数(CPI) 11月 [前月比/前年比]</td><td><span style="color:#c0392b; font-weight:bold;">0.1% / 5.4%</span> (0.2% / 5.5%)</td><td>0.7% / 5.2%</td><td><span style="color:#c0392b; font-weight:bold;">-9.3 pips</span></td></tr>
+                <tr><td>19:00</td><td>🇩🇪</td><td>独 ZEW景況感指数 12月 / ユーロ圏ZEW</td><td><span style="color:#c0392b; font-weight:bold;">24.0 / 21.6</span> (31.2 / 23.2)</td><td>35.6 / 26.5</td><td><span style="color:#2980b9; font-weight:bold;">+5.5 pips</span></td></tr>
+                <tr><td>19:00</td><td>🇪🇺</td><td>欧 ユーロ圏鉱工業生産指数 10月 [前月比/前年比]</td><td><span style="color:#2980b9; font-weight:bold;">0.2% / -0.2%</span> (-0.3% / -1.2%)</td><td>0.3% / -1.5%</td><td><span style="color:#2980b9; font-weight:bold;">+2.5 pips</span></td></tr>
+                <tr><td>22:15</td><td>🇨🇦</td><td>加 住宅着工件数 11月</td><td><span style="color:#2980b9; font-weight:bold;">25.84万件</span> (24.90万)</td><td>24.34万件</td><td><span style="color:#2980b9; font-weight:bold;">+2.5 pips</span></td></tr>
+                <tr><td>22:30</td><td>🇺🇸</td><td>米 ニューヨーク連銀製造業景気指数 12月</td><td><span style="color:#2980b9; font-weight:bold;">15.9</span> (10.6)</td><td>7.8</td><td><span style="color:#c0392b; font-weight:bold;">-1.3 pips</span></td></tr>
+                <tr><td>22:30</td><td>🇺🇸</td><td>米 生産者物価指数(PPI) 11月 [前月比/前年比]</td><td><span style="color:#2980b9; font-weight:bold;">-0.1%</span> / <span style="color:#c0392b; font-weight:bold;">5.7%</span> (-0.3% / 5.8%)</td><td>0.1% / 6.3%</td><td><span style="color:#c0392b; font-weight:bold;">-0.6 pips</span></td></tr>
+                <tr><td>22:30</td><td>🇺🇸</td><td>米 コアPPI(食品・エネルギー除く) 11月 [前月比/前年比]</td><td><span style="color:#2980b9; font-weight:bold;">0.4%</span> / <span style="color:#c0392b; font-weight:bold;">4.9%</span> (0.2% / 5.0%)</td><td>0.0% / 4.7%</td><td><span style="color:#c0392b; font-weight:bold;">-0.6 pips</span></td></tr>
+            </tbody>
+        </table>
+
+        <h2>【📅 経済指標カレンダー - 本⽇（12月16日・17日未明）】</h2>
+        <table class="calendar-table" style="width: 100%;">
+            <colgroup><col style="width:10%"><col style="width:6%"><col style="width:38%"><col style="width:20%"><col style="width:13%"><col style="width:13%"></colgroup>
+            <thead>
+                <tr><th>時刻</th><th>国</th><th>指標名</th><th>予想(結果)</th><th>前回</th><th>前回変動幅</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>06:00</td><td>🇺🇸</td><td>米 対米証券投資(短期債除く) 10月</td><td>--- (<span style="color:#c0392b; font-weight:bold;">-137億ドル</span>)</td><td>1601億ドル</td><td><span style="color:#2980b9; font-weight:bold;">+1.0 pips</span></td></tr>
+                <tr><td>06:45</td><td>🇳🇿</td><td>NZ 経常収支 第3四半期</td><td>-93.00億 (<span style="color:#c0392b; font-weight:bold;">-93.34億NZD</span>)</td><td>-18.44億NZD</td><td><span style="color:#2980b9; font-weight:bold;">+3.3 pips</span></td></tr>
+                <tr><td>08:50</td><td>🇯🇵</td><td><span style="color:#e67e22; font-weight:bold;">★★★</span> 日 通関ベース貿易収支 11月 [原数値/季調済]</td><td>-5500億 (<span style="color:#c0392b; font-weight:bold;">-12166億 / -7520億</span>)</td><td>-4807億 / -7344億</td><td><span style="color:#2980b9; font-weight:bold;">+2.7 pips</span></td></tr>
+                <tr><td>08:50</td><td>🇯🇵</td><td><span style="color:#e67e22; font-weight:bold;">★★★</span> 日 機械受注 10月 [前月比/前年比]</td><td>1.1% / 8.5% (<span style="color:#c0392b; font-weight:bold;">0.5% / 6.6%</span>)</td><td>-0.3% / 13.4%</td><td><span style="color:#c0392b; font-weight:bold;">-1.3 pips</span></td></tr>
+                <tr><td>13:30</td><td>🇯🇵</td><td>日 第3次産業活動指数 10月 [前月比]</td><td>0.9% (<span style="color:#2980b9; font-weight:bold;">1.1%</span>)</td><td>-0.6%</td><td><span style="color:#2980b9; font-weight:bold;">+6.4 pips</span></td></tr>
+                <tr><td>16:00</td><td>🇬🇧</td><td><span style="color:#e67e22; font-weight:bold;">★★★</span> 英 消費者物価指数(CPI) 11月 [前年比/コア前年比]</td><td>3.7% / 2.9%</td><td>3.6% / 2.8%</td><td><span style="color:#2980b9; font-weight:bold;">+1.8 pips</span></td></tr>
+                <tr><td>16:00</td><td>🇬🇧</td><td><span style="color:#e67e22; font-weight:bold;">★★★</span> 英 小売物価指数(RPI) / PPI出荷 11月 [前年比]</td><td>4.4% / 5.0%</td><td>4.2% / 5.1%</td><td><span style="color:#2980b9; font-weight:bold;">+1.8 pips</span></td></tr>
+                <tr><td>17:30</td><td>🇩🇪</td><td>独 製造業PMI / 非製造業PMI(速報値) 12月</td><td>54.7 / 54.5</td><td>55.1 / 55.1</td><td><span style="color:#2980b9; font-weight:bold;">+4.5 pips</span></td></tr>
+                <tr><td>18:00</td><td>🇪🇺</td><td><span style="color:#e67e22; font-weight:bold;">★★★</span> 欧 ユーロ圏製造業PMI / サービス業PMI(速報値) 12月</td><td>52.8 / 51.5</td><td>53.0 / 51.4</td><td><span style="color:#2980b9; font-weight:bold;">+1.9 pips</span></td></tr>
+                <tr><td>18:30</td><td>🇬🇧</td><td>英 製造業PMI / サービス業PMI(速報値) 12月</td><td>52.7 / 52.9</td><td>53.0 / 53.3</td><td><span style="color:#c0392b; font-weight:bold;">-2.9 pips</span></td></tr>
+                <tr><td>22:30</td><td>🇺🇸</td><td><span style="color:#e74c3c; font-weight:bold;">★★★★★</span> 米 小売売上高 / 自動車除くコア 11月 [前月比]</td><td>0.0% / -0.1%</td><td>0.2% / 0.6%</td><td><span style="color:#2980b9; font-weight:bold;">+8.4 pips</span></td></tr>
+                <tr><td>23:15</td><td>🇺🇸</td><td><span style="color:#e74c3c; font-weight:bold;">★★★★</span> 米 鉱工業生産指数 [前月比] / 設備稼働率 11月</td><td>0.0% / 76.7%</td><td>-0.4% / 76.8%</td><td><span style="color:#2980b9; font-weight:bold;">+1.7 pips</span></td></tr>
+                <tr><td>23:45</td><td>🇺🇸</td><td><span style="color:#e74c3c; font-weight:bold;">★★★★★</span> 米 製造業PMI / 非製造業PMI / 総合PMI(速報値) 12月</td><td>54.0 / 54.4 / 54.0</td><td>53.8 / 53.8 / 53.7</td><td><span style="color:#2980b9; font-weight:bold;">+5.9 pips</span></td></tr>
+                <tr><td>17日00:30</td><td>🇺🇸</td><td><span style="color:#e67e22; font-weight:bold;">★★★</span> 米 週間石油在庫統計(EIA) 原油在庫</td><td>---</td><td>+236.1万B</td><td><span style="color:#c0392b; font-weight:bold;">-1.3 pips</span></td></tr>
+            </tbody>
+        </table>
+
+        <h2>【🎙️ 要人発言・イベント - 本日】</h2>
+        <table class="calendar-table" style="width: 100%;">
+            <colgroup><col style="width:15%"><col style="width:85%"></colgroup>
+            <thead>
+                <tr><th>時刻</th><th>内容 / イベント名</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>13:24 / 13:33</td><td>🇺🇸🇨🇳 トランプ大統領「対中半導体輸出増の用意」 / 新華社「米中半導体協力合意」（消化済み）</td></tr>
+                <tr><td>16:15</td><td>🇯🇵 訪日外客数（11月）公表</td></tr>
+                <tr><td>欧州時間</td><td>🇸🇪 スウェーデン中銀（リクスバンク）政策金利発表（予想2.00%据え置き）</td></tr>
+                <tr><td>23:00</td><td>🇺🇸 ボウマンFRB副議長 金融政策および銀行監督規制について講演（質疑応答あり） <span style="color:#c0392b; font-weight:bold;">注目</span></td></tr>
+                <tr><td>17日 00:30</td><td>🇺🇸 米エネルギー情報局（EIA）週間石油在庫統計</td></tr>
+            </tbody>
+        </table>
+
+        <h2>【📝 各銘柄の詳細分析（ファンダメンタル＆テクニカル）】</h2>
+        <ul class="analysis-list">
+            
+            <li id="detail-dxy">
+                <span class="symbol-title">🇺🇸 DXY (ドルインデックス)</span>
+                <table class="detail-stats-table">
+                    <tr><th>見通し</th><td class="view-bullish">🔵⬆️ 106台定着</td><th>日%</th><td class="val-pos">+0.18%</td><th>現在値※</th><td>106.017</td></tr>
+                    <tr><th>前日の終値</th><td>105.826</td><th>サポート①/②</th><td>105.60 / 105.20</td><th>レジスタンス①/②</th><td>106.30 / 106.70</td></tr>
+                </table>
+                <div class="asset-dashboard">
+                    <div class="asset-info-col">
+                        <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js">{ "symbol": "CAPITALCOM:DXY", "width": "100%", "colorTheme": "light", "isTransparent": false, "locale": "ja" }</script></div>
+                        <p class="asset-description">昨夜の米11月PPI前年比下振れで一旦ドル売りに押されたものの、ウィリアムズNY連銀総裁が「2027年にさらなる引き締めが必要になる可能性」「インフレ2%達成は2029年」とタカ派発言を行ったことで再びドル買いが優勢。時間外の米10年債利回り反発（4.85%台）も追い風に、106.017（+0.18%）と106ポイント台へ定着する強い動きを見せています。</p>
+                    </div>
+                    <div class="asset-meter-col">
+                        <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js">{ "interval": "15m", "width": "100%", "isTransparent": false, "height": "280", "symbol": "TVC:DXY", "showIntervalTabs": true, "displayMode": "single", "locale": "ja", "colorTheme": "light" }</script></div>
+                    </div>
+                </div>
+                <div class="chart-container" id="tv_dxy"></div>
+                <div class="strategy-box">📝 本日の戦略：106ポイント突破で独歩高継続。今夜22:30の米11月小売売上高・23:45の米PMI速報値の結果に注目。</div>
+            </li>
+
+            <li id="detail-us500">
+                <span class="symbol-title">🇺🇸 US500 (S&amp;P500)</span>
+                <table class="detail-stats-table">
+                    <tr><th>見通し</th><td class="view-bullish">🔵⬆️ 米中合意で反発</td><th>日%</th><td class="val-pos">+0.71%</td><th>現在値※</th><td>6,940.61</td></tr>
+                    <tr><th>前日の終値</th><td>6,891.68</td><th>サポート①/②</th><td>6,880.0 / 6,820.0</td><th>レジスタンス①/②</th><td>7,000.0 / 7,050.0</td></tr>
+                </table>
+                <div class="asset-dashboard">
+                    <div class="asset-info-col">
+                        <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js">{ "symbol": "OANDA:SPX500USD", "width": "100%", "colorTheme": "light", "isTransparent": false, "locale": "ja" }</script></div>
+                        <p class="asset-description">昨夜は全11セクターが下落して2日続落となりましたが、本日午後に米中首脳会談での半導体分野協力合意とトランプ大統領の対中半導体輸出拡大発言が伝わり、時間外で+0.71%の6,940ポイントへ急反発しています。7,000ポイントの大台奪還が焦点です。</p>
+                    </div>
+                    <div class="asset-meter-col">
+                        <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js">{ "interval": "15m", "width": "100%", "isTransparent": false, "height": "280", "symbol": "SP:SPX", "showIntervalTabs": true, "displayMode": "single", "locale": "ja", "colorTheme": "light" }</script></div>
+                    </div>
+                </div>
+                <div class="chart-container" id="tv_us500"></div>
+                <div class="strategy-box">📝 本日の戦略：米中半導体協力合意でリスクオンへ転換兆し。今夜の米小売売上高とPMI速報値で7,000ポイント回復なるか注目。</div>
+            </li>
+
+            <li id="detail-us30">
+                <span class="symbol-title">🇺🇸 US30 (NYダウ)</span>
+                <table class="detail-stats-table">
+                    <tr><th>見通し</th><td class="view-neutral">🟡➡️ 5日続落後反発</td><th>日%</th><td class="val-pos">+0.44%</td><th>現在値※</th><td>47,878.5</td></tr>
+                    <tr><th>前日の終値</th><td>47,668.8</td><th>サポート①/②</th><td>47,500.0 / 47,200.0</td><th>レジスタンス①/②</th><td>48,200.0 / 48,500.0</td></tr>
+                </table>
+                <div class="asset-dashboard">
+                    <div class="asset-info-col">
+                        <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js">{ "symbol": "OANDA:US30USD", "width": "100%", "colorTheme": "light", "isTransparent": false, "locale": "ja" }</script></div>
+                        <p class="asset-description">昨夜のNY市場では全30銘柄が下落して786.04ドル安の47,713.51ドル（5営業日続落・4月7日以来の安値）となり、年初来マイナス圏（-0.73%）へ転落しました。本日の時間外では米中会談の合意報道を好感して47,878ドル（+0.44%）へ反発しています。</p>
+                    </div>
+                    <div class="asset-meter-col">
+                        <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js">{ "interval": "15m", "width": "100%", "isTransparent": false, "height": "280", "symbol": "OANDA:US30USD", "showIntervalTabs": true, "displayMode": "single", "locale": "ja", "colorTheme": "light" }</script></div>
+                    </div>
+                </div>
+                <div class="chart-container" id="tv_us30"></div>
+                <div class="strategy-box">📝 本日の戦略：5日続落の反動と米中合意で買い戻し先行。今夜の米11月小売売上高での消費動向確認が鍵。</div>
+            </li>
+
+            <li id="detail-ustec">
+                <span class="symbol-title">💻 USTEC (ナスダック100)</span>
+                <table class="detail-stats-table">
+                    <tr><th>見通し</th><td class="view-bullish">🔵⬆️ 半導体合意急伸</td><th>日%</th><td class="val-pos">+1.26%</td><th>現在値※</th><td>26,021.08</td></tr>
+                    <tr><th>前日の終値</th><td>25,697.30</td><th>サポート①/②</th><td>25,650.0 / 25,300.0</td><th>レジスタンス①/②</th><td>26,300.0 / 26,600.0</td></tr>
+                </table>
+                <div class="asset-dashboard">
+                    <div class="asset-info-col">
+                        <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js">{ "symbol": "OANDA:NAS100USD", "width": "100%", "colorTheme": "light", "isTransparent": false, "locale": "ja" }</script></div>
+                        <p class="asset-description">昨夜は中国向けAI半導体出荷停止報道でエヌビディアが-3.56%（年初来安値更新）と売られ、好決算のオラクル（+9.86%）の上昇も及ばずナスダック総合は年初来マイナス転落（-0.58%）となりました。しかし本日午後、トランプ大統領が「中国への半導体輸出をさらに増やす用意がある」と表明し米中半導体協力合意が伝わったことで、時間外で+1.26%の26,021ドルへ急反発しています。</p>
+                    </div>
+                    <div class="asset-meter-col">
+                        <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js">{ "interval": "15m", "width": "100%", "isTransparent": false, "height": "280", "symbol": "MEXC:NAS100USDT.P", "showIntervalTabs": true, "displayMode": "single", "locale": "ja", "colorTheme": "light" }</script></div>
+                    </div>
+                </div>
+                <div class="chart-container" id="tv_ustec"></div>
+                <div class="strategy-box">📝 本日の戦略：対中半導体規制への過度な懸念が一気に後退。26,000ドル台定着とエヌビディアの切り返しに期待。</div>
+            </li>
+
+            <li id="detail-jp225">
+                <span class="symbol-title">🇯🇵 JP225 (日経225)</span>
+                <table class="detail-stats-table">
+                    <tr><th>見通し</th><td class="view-bullish">🔵⬆️ 1400円安からV字</td><th>日%</th><td class="val-pos">+1.45%</td><th>現在値※</th><td>58,080.9</td></tr>
+                    <tr><th>前日の終値</th><td>57,250.8</td><th>サポート①/②</th><td>57,480.0 / 56,800.0</td><th>レジスタンス①/②</th><td>58,500.0 / 58,900.0</td></tr>
+                </table>
+                <div class="asset-dashboard">
+                    <div class="asset-info-col">
+                        <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js">{ "symbol": "OANDA:JP225YJPY", "width": "100%", "colorTheme": "light", "isTransparent": false, "locale": "ja" }</script></div>
+                        <p class="asset-description">朝方はNYダウ786ドル安を嫌気して711円安（57,486円）で寄り付き、一時1,400円近く下げて56,800円台（57,000円割れ）へ急落しました。しかしランチタイムに米系HFからのまとまった先物買いが入ったのに続き、13時過ぎの米中半導体協力合意とトランプ氏の対中半導体輸出拡大発言を受けて急反転。後場に一時プラス圏を回復し、CFD（JP225）は現在58,080円台（+1.45%）へ大きく水準を切り上げています。</p>
+                    </div>
+                    <div class="asset-meter-col">
+                        <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js">{ "interval": "15m", "width": "100%", "isTransparent": false, "height": "280", "symbol": "OSE:NK2251!", "showIntervalTabs": true, "displayMode": "single", "locale": "ja", "colorTheme": "light" }</script></div>
+                    </div>
+                </div>
+                <div class="chart-container" id="tv_jp225"></div>
+                <div class="strategy-box">📝 本日の戦略：56,800円台で明確な底打ちサイン（HF買い＆米中合意）。17〜18日の日銀会合を控えつつ押し目買い優位。</div>
+            </li>
+
+            <li id="detail-xauusd">
+                <span class="symbol-title">🥇 XAUUSD (ゴールド)</span>
+                <table class="detail-stats-table">
+                    <tr><th>見通し</th><td class="view-bearish">🔴⬇️ ドル高で反落</td><th>日%</th><td class="val-neg">-0.36%</td><th>現在値※</th><td>3,681.481</td></tr>
+                    <tr><th>前日の終値</th><td>3,694.780</td><th>サポート①/②</th><td>3,650.0 / 3,610.0</td><th>レジスタンス①/②</th><td>3,738.0 / 3,770.0</td></tr>
+                </table>
+                <div class="asset-dashboard">
+                    <div class="asset-info-col">
+                        <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js">{ "symbol": "OANDA:XAUUSD", "width": "100%", "colorTheme": "light", "isTransparent": false, "locale": "ja" }</script></div>
+                        <p class="asset-description">昨夜のCOMEX金2月限は米株急落に伴う米長期金利低下（4.83%）に支えられ+48.5ドル高の3,738.1ドルへ4日ぶりに反発しました。しかし本日は、ウィリアムズNY連銀総裁の2027年追加引き締め発言によるドル独歩高（DXY 106.01）と時間外の米金利上昇・株急反発によるリスク回避後退が重石となり、再び3,700ドルを割り込んで3,681ドル台（-0.36%）へ反落しています。</p>
+                    </div>
+                    <div class="asset-meter-col">
+                        <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js">{ "interval": "15m", "width": "100%", "isTransparent": false, "height": "280", "symbol": "OANDA:XAUUSD", "showIntervalTabs": true, "displayMode": "single", "locale": "ja", "colorTheme": "light" }</script></div>
+                    </div>
+                </div>
+                <div class="chart-container" id="tv_xauusd"></div>
+                <div class="strategy-box">📝 本日の戦略：FRBの利上げ長期化とドル指数106台が重石。3,700ドル手前での戻り売りスタンスを継続。</div>
+            </li>
+
+            <li id="detail-usoil">
+                <span class="symbol-title">🛢️ USOIL (WTI原油)</span>
+                <table class="detail-stats-table">
+                    <tr><th>見通し</th><td class="view-neutral">🟡➡️ 76ドル台小戻し</td><th>日%</th><td class="val-pos">+0.61%</td><th>現在値※</th><td>76.007</td></tr>
+                    <tr><th>前日の終値</th><td>75.546</td><th>サポート①/②</th><td>75.000 / 74.000</td><th>レジスタンス①/②</th><td>77.500 / 78.500</td></tr>
+                </table>
+                <div class="asset-dashboard">
+                    <div class="asset-info-col">
+                        <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js">{ "symbol": "OANDA:WTICOUSD", "width": "100%", "colorTheme": "light", "isTransparent": false, "locale": "ja" }</script></div>
+                        <p class="asset-description">2027年に向けた世界的な供給過剰懸念と中国11月製油所処理量の前年割れが嫌気され、昨夜のNY原油1月限は-1.44ドル安の76.08ドルへ反落しました（サウジの生産削減報道も打ち消せず）。本日は米中関係改善への期待から76.00ドル（+0.61%）へ小戻ししていますが、深夜0時30分の米EIA週間石油在庫統計に注目です。</p>
+                    </div>
+                    <div class="asset-meter-col">
+                        <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js">{ "interval": "15m", "width": "100%", "isTransparent": false, "height": "280", "symbol": "NSE:OIL", "showIntervalTabs": true, "displayMode": "single", "locale": "ja", "colorTheme": "light" }</script></div>
+                    </div>
+                </div>
+                <div class="chart-container" id="tv_usoil"></div>
+                <div class="strategy-box">📝 本日の戦略：供給過剰懸念で上値重い。翌00:30の米週間石油在庫統計で在庫増が確認されれば一段安リスク。</div>
+            </li>
+
+            <li id="detail-eurusd">
+                <span class="symbol-title">🇪🇺 EURUSD (ユーロドル)</span>
+                <table class="detail-stats-table">
+                    <tr><th>見通し</th><td class="view-bearish">🔴⬇️ 1.0740ドル攻防</td><th>日%</th><td class="val-neg">-0.18%</td><th>現在値※</th><td>1.07395</td></tr>
+                    <tr><th>前日の終値</th><td>1.07620</td><th>サポート①/②</th><td>1.07220 / 1.06630</td><th>レジスタンス①/②</th><td>1.07800 / 1.08100</td></tr>
+                </table>
+                <div class="asset-dashboard">
+                    <div class="asset-info-col">
+                        <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js">{ "symbol": "OANDA:EURUSD", "width": "100%", "colorTheme": "light", "isTransparent": false, "locale": "ja" }</script></div>
+                        <p class="asset-description">昨日は一時1.0722ドル（昨年3月以来の安値）をつけた後、独ZEW悪化（24.0 vs 予想31.2）にもかかわらず米PPI前年比下振れと明日17日ECB理事会前の持ち高調整で1.0779ドルまで買い戻されました。しかし本日はウィリアムズNY連銀総裁のタカ派発言と時間外の米金利上昇で再び売られ、1.0739ドル（18日大きめOP 1.0740ドル付近）へ下落しています。</p>
+                    </div>
+                    <div class="asset-meter-col">
+                        <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js">{ "interval": "15m", "width": "100%", "isTransparent": false, "height": "280", "symbol": "OANDA:EURUSD", "showIntervalTabs": true, "displayMode": "single", "locale": "ja", "colorTheme": "light" }</script></div>
+                    </div>
+                </div>
+                <div class="chart-container" id="tv_eurusd"></div>
+                <div class="strategy-box">📝 本日の戦略：日足三役陰転の売りトレンド継続。17:30〜18:00の独・ユーロ圏12月PMI速報値を見極めつつ5日線（1.0763ドル）背に戻り売り。</div>
+            </li>
+
+            <li id="detail-gbpusd">
+                <span class="symbol-title">🇬🇧 GBPUSD (ポンドドル)</span>
+                <table class="detail-stats-table">
+                    <tr><th>見通し</th><td class="view-bearish">🔴⬇️ 英CPI控え軟調</td><th>日%</th><td class="val-neg">-0.19%</td><th>現在値※</th><td>1.28154</td></tr>
+                    <tr><th>前日の終値</th><td>1.28430</td><th>サポート①/②</th><td>1.28000 / 1.27890</td><th>レジスタンス①/②</th><td>1.28700 / 1.29380</td></tr>
+                </table>
+                <div class="asset-dashboard">
+                    <div class="asset-info-col">
+                        <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js">{ "symbol": "OANDA:GBPUSD", "width": "100%", "colorTheme": "light", "isTransparent": false, "locale": "ja" }</script></div>
+                        <p class="asset-description">昨日発表の英10月ILO失業率が4.7%（予想4.6%）へ悪化したことやドル独歩高の波に押され、1.2815ドル（-0.19%）と直下の1.2800ドル（買いやや小さめ）目前まで下落しています。まもなく16時に発表される英11月CPI（予想前年比+3.7%・コア+2.9%）と18時30分の英12月PMI速報値が明日17日BOE会合の決定打となります。</p>
+                    </div>
+                    <div class="asset-meter-col">
+                        <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js">{ "interval": "15m", "width": "100%", "isTransparent": false, "height": "280", "symbol": "OANDA:GBPUSD", "showIntervalTabs": true, "displayMode": "single", "locale": "ja", "colorTheme": "light" }</script></div>
+                    </div>
+                </div>
+                <div class="chart-container" id="tv_gbpusd"></div>
+                <div class="strategy-box">📝 本日の戦略：16:00発表の英11月CPI上振れなら1.2870ドル超えのストップロス買い発動に注意、下振れなら1.2800ドル割れ警戒。</div>
+            </li>
+
+            <li id="detail-usdjpy">
+                <span class="symbol-title">🇯🇵 USDJPY (ドル円)</span>
+                <table class="detail-stats-table">
+                    <tr><th>見通し</th><td class="view-bullish">🔵⬆️ 162円突破攻防</td><th>日%</th><td class="val-pos">+0.14%</td><th>現在値※</th><td>162.025</td></tr>
+                    <tr><th>前日の終値</th><td>161.860</td><th>サポート①/②</th><td>161.60 / 161.15</td><th>レジスタンス①/②</th><td>162.20 / 162.50</td></tr>
+                </table>
+                <div class="asset-dashboard">
+                    <div class="asset-info-col">
+                        <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js">{ "symbol": "OANDA:USDJPY", "width": "100%", "colorTheme": "light", "isTransparent": false, "locale": "ja" }</script></div>
+                        <p class="asset-description">昨夜は欧州時間に一時162.14円（7月30日以来の高値）をつけた後、米PPI前年比下振れと米長期金利の4.82%台低下で161.67円まで反落しました。本日の東京市場では、朝方に日経平均の1,400円近い急落を受けて161.69円まで下押ししたものの、昨日安値（161.67円）の手前で鉄壁の下げ渋りを発揮。今朝発表の11月日本貿易赤字の予想比大幅拡大（-1兆2,166億円）に加え、午後は米中半導体協力合意に伴う日経平均のプラス転落と時間外の米10年債利回り上昇（4.85%台）を追い風に162.00円の壁を突破し、一時162.04円（現在162.025円）まで上値を伸ばしています。</p>
+                    </div>
+                    <div class="asset-meter-col">
+                        <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js">{ "interval": "15m", "width": "100%", "isTransparent": false, "height": "280", "symbol": "OANDA:USDJPY", "showIntervalTabs": true, "displayMode": "single", "locale": "ja", "colorTheme": "light" }</script></div>
+                    </div>
+                </div>
+                <div class="chart-container" id="tv_usdjpy"></div>
+                <div class="strategy-box">📝 本日の戦略：<span style="color:#e74c3c; font-weight:bold;">日足三役陽転＆株V字回復で地合いは極めて強いが、162.00円本日OP（引き下げ作用）と162.20円売り・明日からの日銀会合を前に高値飛び乗り厳禁。</span></div>
+            </li>
+
+            <li id="detail-audusd">
+                <span class="symbol-title">🇦🇺 AUDUSD (豪ドル米ドル)</span>
+                <table class="detail-stats-table">
+                    <tr><th>見通し</th><td class="view-bearish">🔴⬇️ 0.6410ドル防衛</td><th>日%</th><td class="val-neg">-0.19%</td><th>現在値※</th><td>0.64175</td></tr>
+                    <tr><th>前日の終値</th><td>0.64360</td><th>サポート①/②</th><td>0.64100 / 0.63910</td><th>レジスタンス①/②</th><td>0.64500 / 0.64750</td></tr>
+                </table>
+                <div class="asset-dashboard">
+                    <div class="asset-info-col">
+                        <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js">{ "symbol": "OANDA:AUDUSD", "width": "100%", "colorTheme": "light", "isTransparent": false, "locale": "ja" }</script></div>
+                        <p class="asset-description">今朝の豪11月Westpac先行指数（-0.07%）の悪化やドル指数106台定着、香港株安が重石となり、0.6417ドル（-0.19%）まで一段安となりました（朝方には豪ドル円も103.85円と年初来安値を更新）。直下の0.6410ドルから買いオーダーが並んでおり、明日17日の豪雇用統計を前に防衛戦となっています。</p>
+                    </div>
+                    <div class="asset-meter-col">
+                        <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js">{ "interval": "15m", "width": "100%", "isTransparent": false, "height": "280", "symbol": "OANDA:AUDUSD", "showIntervalTabs": true, "displayMode": "single", "locale": "ja", "colorTheme": "light" }</script></div>
+                    </div>
+                </div>
+                <div class="chart-container" id="tv_audusd"></div>
+                <div class="strategy-box">📝 本日の戦略：上値0.6450ドル（本日16日NYカット大きめOP）が重石。明日17日の豪雇用統計を控え戻り売り優位。</div>
+            </li>
+
+            <li id="detail-btcusd">
+                <span class="symbol-title">🅑 BTCUSD (ビットコイン)</span>
+                <table class="detail-stats-table">
+                    <tr><th>見通し</th><td class="view-neutral">🟡➡️ 4.4万ドル台小反発</td><th>日%</th><td class="val-pos">+0.42%</td><th>現在値※</th><td>44,432.32</td></tr>
+                    <tr><th>前日の終値</th><td>44,246.50</td><th>サポート①/②</th><td>43,500.00 / 42,000.00</td><th>レジスタンス①/②</th><td>45,500.00 / 47,000.00</td></tr>
+                </table>
+                <div class="asset-dashboard">
+                    <div class="asset-info-col">
+                        <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js">{ "symbol": "BITSTAMP:BTCUSD", "width": "100%", "colorTheme": "light", "isTransparent": false, "locale": "ja" }</script></div>
+                        <p class="asset-description">昨日の44,000ドル割れ寸前までの急落から一旦下げ止まり、本日午後の米中半導体協力合意に伴うナスダック先物の+1.26%急反発に連れて44,432ドル（+0.42%）へ小幅に買い戻されています。</p>
+                    </div>
+                    <div class="asset-meter-col">
+                        <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js">{ "interval": "15m", "width": "100%", "isTransparent": false, "height": "280", "symbol": "BITSTAMP:BTCUSD", "showIntervalTabs": true, "displayMode": "single", "locale": "ja", "colorTheme": "light" }</script></div>
+                    </div>
+                </div>
+                <div class="chart-container" id="tv_btcusd"></div>
+                <div class="strategy-box">📝 本日の戦略：急落後の自律反発局面だが、FRBの利上げ長期化とドル高の重石は根強い。45,500ドル回復までは慎重姿勢。</div>
+            </li>
+        </ul>
+
+        <h2>【🐋 大口注文情報 (オプション・機関投資家動向)】</h2>
+        <div class="order-box">
+            <div class="order-item"><span class="order-price-label" style="color:#c0392b; font-weight:bold;">162.00円の本日NYカット「ドル・コールOP」と162.20円売り・ストップロス買いの攻防：</span> ドル円は午後の日経平均急反発を受けて162.04円まで上昇しましたが、インターバンク観測によると、現在値付近の「162.00円」には本日16日NYカットのドル・コール（買い権利）オプションが相応の規模に積み上がっており、上昇抑制や162円超えからの相場引き下げに作用する可能性が指摘されています。また、すぐ上の「162.20円」には売りオーダーと超えると発動するストップロス買いやや小さめが控え、さらに162.50円には本日16日および21日NYカットの「大きめ」なOPと売りオーダー、163.00円にも明日17日大きめOPが並んでいます。一方の下値は、161.60円（買い小さめ・割り込むとストップロス売り）、161.50円（買い・本日16日および18日NYカットOP）、そして「161.00円」には本日16日大きめOPと明日17日『非常に大きめ』なOP、さらに日足一目転換線（161.15円）が控えており、極めて厚い下値支持帯となっています。</div>
+        </div>
+
+        <h2>【🎯 各国通貨 大口注文ピックアップ】</h2>
+        <div class="ob-time">▼ ドル円オーダー状況（14:10 注文実況データ反映）</div>
+        <table class="ob-table" style="width: 100%; margin-bottom: 15px;">
+            <tbody>
+                <tr class="ob-sell"><td class="ob-price">164.25円</td><td><span style="color:#e74c3c; font-weight:bold;">OP16日(本日)NYカット</span></td></tr>
+                <tr class="ob-sell"><td class="ob-price">163.50-164.00円</td><td>164.00円 売り小さめ / 163.50円 売り小さめ（7/28年初来高値 163.95円）</td></tr>
+                <tr class="ob-sell"><td class="ob-price">163.00円</td><td>売りやや小さめ、OP16(本日)・22日/<span style="color:#e74c3c; font-weight:bold;">OP17日NYカット大きめ</span></td></tr>
+                <tr class="ob-sell"><td class="ob-price">162.50円</td><td>売りやや小さめ、<span style="color:#e74c3c; font-weight:bold;">OP16(本日)・21日NYカット大きめ</span>/OP22日</td></tr>
+                <tr class="ob-sell"><td class="ob-price">162.20円</td><td>売り・<span style="color:#e74c3c; font-weight:bold;">超えるとストップロス買いやや小さめ</span> (14:10実況 / 昨日高値 162.14円)</td></tr>
+                <tr class="ob-current"><td class="ob-price">162.03円</td><td>12/16 15:30現在 レポート発行値 (本日 高値162.04 - 安値161.69)</td></tr>
+                <tr class="ob-buy"><td class="ob-price">162.00円</td><td><span style="color:#e74c3c; font-weight:bold;">OP16日(本日)NYカット</span>（相応の規模のドル・コールOP、引き下げ作用に注意）</td></tr>
+                <tr class="ob-buy"><td class="ob-price">161.60円</td><td>買い小さめ・<span style="color:#e74c3c; font-weight:bold;">割り込むとストップロス売り</span>（昨日安値 161.67円）</td></tr>
+                <tr class="ob-buy"><td class="ob-price">161.50円</td><td>買い・割り込むとSL売り小さめ、<span style="color:#e74c3c; font-weight:bold;">OP16(本日)・18日NYカット</span> (06:09実況)</td></tr>
+                <tr class="ob-buy"><td class="ob-price">161.20-30円</td><td>161.30円 買い小さめ / 161.20円 割り込むとSL売り小さめ（161.15円 一目転換線）</td></tr>
+                <tr class="ob-buy"><td class="ob-price">161.00円</td><td>買い小さめ、<span style="color:#e74c3c; font-weight:bold;">OP16(本日)大きめ/OP17日非常に大きめ</span>/OP22日</td></tr>
+                <tr class="ob-buy"><td class="ob-price">160.70-90円</td><td>160.90円 SL売り / 160.80円 買い / 160.75円 OP16日 / 160.70円 買い・SL売り</td></tr>
+                <tr class="ob-buy"><td class="ob-price">160.50円</td><td>買い小さめ</td></tr>
+                <tr class="ob-buy"><td class="ob-price">160.00-15円</td><td>160.15円 OP21日 / 160.10円 SL売り・OP17日 / 160.00円 買い、<span style="color:#e74c3c; font-weight:bold;">OP16(本日)・21日大きめ</span></td></tr>
+                <tr class="ob-buy"><td class="ob-price">159.50-90円</td><td>159.90円 OP18日 / 159.50円 <span style="color:#e74c3c; font-weight:bold;">OP23日NYカット大きめ</span></td></tr>
+            </tbody>
+        </table>
+
+        <div class="ob-time">▼ 他通貨オーダー状況</div>
+        <table class="ob-table" style="width: 100%;">
+            <tbody>
+                <tr><td class="ob-price" style="background:#fdedec;">🇬🇧 GBPJPY</td><td><span style="color:#e74c3c; font-weight:bold;">208.20円 超えるとストップロス買い</span> (15:02) / 207.00円 買い (07:10)</td></tr>
+                <tr><td class="ob-price" style="background:#fdedec;">🇦🇺 AUDJPY</td><td>104.50円 OP17日NYカット（<span style="color:#2980b9; font-weight:bold;">相場引き上げに作用するか注目</span>）(07:02 / 14:55)</td></tr>
+                <tr><td class="ob-price" style="background:#eafaf1;">🇬🇧 GBPUSD</td><td><span style="color:#e74c3c; font-weight:bold;">1.2870ドル 超えるとストップロス買い</span> (14:47) / 1.2800ドル 買いやや小さめ (06:54)</td></tr>
+                <tr><td class="ob-price" style="background:#eafaf1;">🇦🇺 AUDUSD</td><td>0.6450ドル <span style="color:#e74c3c; font-weight:bold;">OP16日(本日)NYカット大きめ</span> (06:50) / 0.6410ドルから買い並ぶ (14:37)</td></tr>
+                <tr><td class="ob-price" style="background:#fdedec;">🇪🇺 EURJPY</td><td>174.40円 売り小さめ・超えるとSL買い (06:38 / 12:51) / 173.50円 <span style="color:#e74c3c; font-weight:bold;">OP16日(本日)NYカット</span> (14:28)</td></tr>
+                <tr><td class="ob-price" style="background:#eafaf1;">🇪🇺 EURUSD</td><td>1.0800ドル 売り小さめ、OP16・17日/OP18日大きめ (06:22) / 1.0740ドル <span style="color:#e74c3c; font-weight:bold;">OP18日大きめ</span> (14:18)</td></tr>
+            </tbody>
+        </table>
+
+        <div class="comment-box">
+            <span style="color:#27ae60; font-weight:bold;">【💡 Pure Greenからの総括・防衛コメント】</span><br>
+            コミュニティの皆さん、こんにちは。本日の東京市場は「朝の絶望的な暴落」から「午後の劇的なV字回復」へと、相場の転換点になり得る非常に象徴的な1日となりました。<br>
+            我々の「二段構え投資法」において、第一段階の「風（ファンダメンタルズ）」を見ると、昨夜のNY市場では米11月コアPPI前月比上振れ（+0.4%）とエヌビディア中国向け出荷停止報道でダウが786ドル安（5日続落・年初来マイナス転落）と沈みましたが、本日ランチタイムに米系HFのまとまった買いが日経平均先物に持ち込まれ、さらに13時過ぎに「米中首脳会談での半導体分野協力合意」「トランプ大統領の対中半導体輸出増の用意」が報じられたことで、株式市場が一気にリスクオンへと切り返しました。一方で、ウィリアムズNY連銀総裁が「AIによる需要ショックで2027年にも追加引き締めが必要になる可能性・インフレ2%達成は2029年」と述べたことで、マクロ面での強烈な「ドル独歩高（DXY 106.01）」の風はさらに盤石になっています。<br><br>
+            第二段階の「型（大口の環境）」を見ると、ドル円は161.69円で昨日安値（161.67円）を割り込むことなく反発し、ついに「162.00円」を上抜けて一時162.04円をつけました。ただし、現在値付近の162.00円には本日16日NYカットのドル・コールOPが相応の規模に溜まっており、24時のカットオフまでは頭を抑えられやすい構造です。また、162.14円（昨日高値）〜162.20円（売り・ストップロス買い）を抜ければ162.50円（本日大きめOP）へ弾みがつく一方、162円台では本邦当局の介入警戒感も再燃するため、上値追いには細心の注意が必要です。<br><br>
+            <span style="color:#e74c3c; font-weight:bold;">🛡️ 防衛ルール：16時英CPI・欧米PMI速報値・22:30米小売売上高！そして明日から日欧英中銀決戦！</span><br>
+            まもなく16時00分に「英11月CPI」、17時30分〜18時30分に「独・ユーロ圏・英の12月PMI速報値」、そして今夜22時30分には重要度最高ランクの「米11月小売売上高」、23時00分に「ボウマンFRB副議長講演」、23時45分に「米12月PMI速報値」と重要指標が波状攻撃のように続きます。さらに明日17日（木）にはECB理事会・BOE政策金利・NZ GDP・豪雇用統計、そして17〜18日の日銀金融政策決定会合が控えています。<br>
+            ドル円は162.00円OPと明日からの日銀会合を控えて荒い上下動になりやすいため、高値での飛び乗りロングは厳禁とし、押し目は161.50〜60円（買い・本日OP）や161.00〜15円（一目転換線・超巨大OP帯）までじっくり引きつけて、安全第一のポジション管理を徹底していきましょう！(๑•̀ㅁ•́ฅ✨
+        </div>
+
+        <div class="footer">
+            ※本資料に掲載されている情報は情報提供を目的としたものであり、投資勧誘を目的としたものではありません。異常な相場環境につき、各自の資金管理を最優先してください。<br>
+            Copyright 2026 Pure Green All Rights Reserved.
+        </div>
+    </div> 
+    
+    <div class="link-section" style="margin-top: 20px;">
+        <div class="link-card">
+            <a href="exness_intro.html" class="link-btn exness">Exness</a>
+            <div class="link-desc">無制限レバレッジと圧倒的約定力。プロに選ばれる世界最高峰の極狭スプレッド口座。</div>
+        </div>
+        <div class="link-card">
+            <a href="axi_intro.html" class="link-btn axi">Axi</a>
+            <div class="link-desc">プロップファームへの登竜門。老舗ならではの約定力。</div>
+        </div>
+        <div class="link-card">
+            <a href="xs_intro.html" class="link-btn xs" style="background-color: #2ecc71;">XS</a>
+            <div class="link-desc">機関投資家レベルの最高水準環境。多種多様な銘柄を誇る次世代マルチアセットブローカー。</div>
+        </div>
+        <div class="link-card">
+            <a href="xmtrading_intro.html" class="link-btn" style="background-color: #e74c3c;">XMTrading</a>
+            <div class="link-desc">日本人シェアNo.1。豪華な100%入金ボーナスと追証なしの安心環境。</div>
+        </div>
+        <div class="link-card">
+            <a href="bitwallet_intro.html" class="link-btn" style="background-color: #34495e;">bitwallet</a>
+            <div class="link-desc">海外FXの入出金を最速・安価に。安全かつスムーズな資金管理を実現する必須ツール。</div>
+        </div>
+        <div class="link-card">
+            <a href="peska_intro.html" class="link-btn" style="background-color: #ff416c;">Peska</a>
+            <div class="link-desc">次世代ウォレット。使い勝手と安全性を備えた、確実な決済手段。</div>
+        </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 20px;">
+        <a href="index.html" class="back-link">← インデックス(目次)に戻る</a>
+    </div>
+
+</div> 
+
+<script src="script.js"></script>
+
+</body>
+</html>

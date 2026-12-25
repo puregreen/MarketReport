@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【メンバー限定】🎄EXDプレゼントのお知らせ🎅🏻</title>
+<style>
+  :root {
+    --xmas-green: #165b33;
+    --xmas-green-light: #e8f5ee;
+    --xmas-red: #c0392b;
+    --xmas-red-light: #fff5f5;
+    --xmas-gold: #d4af37;
+    --exness-yellow: #ffcf01;
+    --text-main: #2c3e50;
+    --text-sub: #555555;
+    --bg-page: #f4f7f5;
+    --card-bg: #ffffff;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    background-color: var(--bg-page);
+    background-image: radial-gradient(rgba(22, 91, 51, 0.06) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--text-main);
+    line-height: 1.75;
+    padding: 20px 14px 50px;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .top-nav {
+    margin-bottom: 16px;
+  }
+
+  .back-link {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--xmas-green);
+    font-size: 13px;
+    font-weight: bold;
+    padding: 6px 12px;
+    background: #ffffff;
+    border: 1px solid #d5e3db;
+    border-radius: 6px;
+    transition: background 0.2s;
+  }
+
+  .back-link:hover {
+    background: var(--xmas-green-light);
+  }
+
+  .main-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    border: 2px solid #dfeae3;
+  }
+
+  /* ヒーローヘッダー */
+  .hero {
+    background: linear-gradient(135deg, #165b33 0%, #1e7a46 60%, #134a2a 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: 36px 24px 32px;
+    position: relative;
+    border-bottom: 4px solid var(--xmas-gold);
+  }
+
+  .member-badge {
+    display: inline-block;
+    background: var(--xmas-red);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 5px 16px;
+    border-radius: 999px;
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  }
+
+  .hero h1 {
+    font-size: 28px;
+    line-height: 1.35;
+    margin-bottom: 12px;
+    letter-spacing: 0.03em;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    opacity: 0.95;
+  }
+
+  .content-body {
+    padding: 30px 24px 34px;
+  }
+
+  /* ご挨拶ボックス */
+  .greeting-box {
+    background: #fcfaf2;
+    border: 1px solid #ecdca4;
+    border-left: 5px solid var(--xmas-gold);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 28px;
+    font-size: 15px;
+  }
+
+  .greeting-box p + p {
+    margin-top: 8px;
+  }
+
+  .gift-highlight {
+    text-align: center;
+    background: linear-gradient(180deg, #fffaf9 0%, #fff0ee 100%);
+    border: 2px solid #f2c4be;
+    border-radius: 12px;
+    padding: 24px 18px;
+    margin-bottom: 28px;
+  }
+
+  .gift-lead {
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--xmas-red);
+    margin-bottom: 8px;
+  }
+
+  .gift-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--text-main);
+    margin-bottom: 10px;
+  }
+
+  .gift-amount {
+    display: inline-block;
+    background: var(--xmas-red);
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: bold;
+    padding: 6px 22px;
+    border-radius: 8px;
+    margin-top: 4px;
+    box-shadow: 0 4px 12px rgba(192, 57, 43, 0.25);
+  }
+
+  /* 特徴リスト */
+  .section-title {
+    font-size: 19px;
+    font-weight: bold;
+    color: var(--xmas-green);
+    border-bottom: 2px solid var(--xmas-green-light);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .feature-list {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .feature-list li {
+    background: var(--xmas-green-light);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #144a2a;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .feature-icon {
+    flex-shrink: 0;
+    font-size: 17px;
+  }
+
+  /* 受け取りステップ */
+  .steps-wrapper {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .step-card {
+    background: #fafafa;
+    border: 1px solid #e3e8e5;
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--xmas-green);
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .step-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--text-main);
+  }
+
+  .step-desc {
+    font-size: 14.5px;
+    color: var(--text-sub);
+  }
+
+  .btn-exness {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    background: var(--exness-yellow);
+    color: #111111;
+    font-weight: bold;
+    font-size: 16px;
+    text-decoration: none;
+    padding: 14px 20px;
+    border-radius: 10px;
+    margin-top: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transition: transform 0.15s, filter 0.15s;
+  }
+
+  .btn-exness:hover {
+    transform: translateY(-2px);
+    filter: brightness(0.96);
+  }
+
+  .url-text {
+    display: block;
+    text-align: center;
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: #666666;
+    word-break: break-all;
+  }
+
+  /* QRコード画像エリア */
+  .qr-box {
+    margin-top: 18px;
+    text-align: center;
+    background: #ffffff;
+    border: 2px dashed #b9d7c5;
+    border-radius: 12px;
+    padding: 18px 16px;
+  }
+
+  .qr-label {
+    font-size: 13.5px;
+    font-weight: bold;
+    color: var(--xmas-green);
+    margin-bottom: 12px;
+  }
+
+  .qr-image {
+    width: 240px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* 注意事項ボックス */
+  .notice-box {
+    background: var(--xmas-red-light);
+    border: 1px solid #f5c6cb;
+    border-left: 5px solid var(--xmas-red);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 32px;
+  }
+
+  .notice-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--xmas-red);
+    margin-bottom: 10px;
+  }
+
+  .notice-list {
+    list-style: none;
+    font-size: 14px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .notice-list li {
+    padding-left: 1.2em;
+    text-indent: -1.2em;
+  }
+
+  .danger-text {
+    color: var(--xmas-red);
+    font-weight: bold;
+    text-decoration: underline;
+  }
+
+  .partner-code {
+    display: inline-block;
+    background: #ffffff;
+    border: 1px solid #d0d7de;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-family: monospace;
+    font-weight: bold;
+    color: #222222;
+  }
+
+  /* 動画セクション */
+  .video-section {
+    margin-bottom: 12px;
+  }
+
+  .video-lead {
+    font-size: 14.5px;
+    color: var(--text-sub);
+    margin-bottom: 14px;
+  }
+
+  .video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #000000;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  }
+
+  .video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .video-fallback {
+    text-align: center;
+    margin-top: 12px;
+  }
+
+  .video-fallback a {
+    font-size: 13px;
+    color: var(--xmas-green);
+    font-weight: bold;
+    text-decoration: underline;
+  }
+
+  /* フッター */
+  .footer {
+    text-align: center;
+    padding: 20px 16px;
+    background: #f8faf9;
+    border-top: 1px solid #e6eee9;
+    font-size: 12px;
+    color: #7f8c8d;
+  }
+
+  @media (max-width: 600px) {
+    .hero {
+      padding: 28px 16px 24px;
+    }
+    .hero h1 {
+      font-size: 22px;
+    }
+    .content-body {
+      padding: 22px 16px 26px;
+    }
+    .gift-amount {
+      font-size: 19px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="top-nav">
+    <a href="index.html" class="back-link">← インデックスに戻る</a>
+  </div>
+
+  <div class="main-card">
+    <header class="hero">
+      <div class="member-badge">メンバー限定 特別企画</div>
+      <h1>🎄 EXDプレゼントのお知らせ 🎅🏻</h1>
+      <p class="hero-sub">日頃の感謝を込めたクリスマスギフトをお届けします</p>
+    </header>
+
+    <main class="content-body">
+      <div class="greeting-box">
+        <p>色々とご心配掛けましたm( _ _)m</p>
+        <p>リハビリ頑張ってます💪</p>
+      </div>
+
+      <section class="gift-highlight">
+        <div class="gift-lead">お約束していた贈り物 - ̗̀🎁 ̖́-</div>
+        <div class="gift-title">Exnessの手数料に使える「EXD（Exnessドル）」を<br>メンバー限定で無償プレゼントします！</div>
+        <div class="gift-amount">100ドル ～ 1,000ドル</div>
+      </section>
+
+      <section>
+        <h2 class="section-title">✨ EXD（Exnessドル）の3つのメリット</h2>
+        <ul class="feature-list">
+          <li><span class="feature-icon">✅</span><span>1EXD ＝ 1米ドル</span></li>
+          <li><span class="feature-icon">✅</span><span>取引手数料の最大半分をEXDが自動で支払い</span></li>
+          <li><span class="feature-icon">✅</span><span>使われたEXDは米ドルに換金され、現金で受け取れます</span></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="section-title">🎁 受け取り方</h2>
+        <div class="steps-wrapper">
+          <div class="step-card">
+            <div class="step-header">
+              <span class="step-num">1</span>
+              <div class="step-title">こちらのリンクからExness口座を開設</div>
+            </div>
+            <p class="step-desc">以下の専用ボタン、または下のQRコードからExness口座を開設してください。</p>
+            <a href="https://one.exnesstrack.org/a/tgmn3e45h" target="_blank" rel="noopener noreferrer" class="btn-exness">
+              Exness口座を開設する ➔
+            </a>
+            <span class="url-text">https://one.exnesstrack.org/a/tgmn3e45h</span>
+
+
+
+          <div class="step-card">
+            <div class="step-header">
+              <span class="step-num">2</span>
+              <div class="step-title">LINEまたはDiscordで必要情報をご連絡</div>
+            </div>
+            <p class="step-desc">
+              「登録メールアドレス」と「振込希望の口座番号」を個別にLINEまたはデスコ（Discord）で送ってください。<br>
+              皆さんとは繋がっているはずですが、もし個別の連絡先が分からない場合は、ご希望があればLINEのQRをお送りします。
+            </p>
+          </div>
+        </div>
+
+        <div class="notice-box">
+          <div class="notice-title">⚠️ ご確認・注意事項</div>
+          <ul class="notice-list">
+            <li>※ すでにパートナー「<span class="partner-code">tgmn3e45h</span>」に紐づいた口座をお持ちの方は、②の連絡だけでOKです。</li>
+            <li>※ まずは<strong>100EXD</strong>をお贈りします（有効期限は付与から<strong>90日</strong>）。</li>
+            <li>※ <span class="danger-text">パスワードは絶対に送らないでください。</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="video-section">
+        <h2 class="section-title">🎬 EXDについての解説動画</h2>
+        <p class="video-lead">EXDの詳しい仕組みや使い方については、以下の動画をご確認ください。</p>
+        <div class="video-container">
+          <iframe
+            src="https://www.youtube.com/embed/hDZW71F8SG8?si=jrF9iE-yV0pnibC7"
+            title="EXD（Exnessドル）解説動画"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-fallback">
+          <a href="https://youtu.be/hDZW71F8SG8?si=jrF9iE-yV0pnibC7" target="_blank" rel="noopener noreferrer">
+            動画が再生できない場合はこちら（YouTubeで開く） ↗
+          </a>
+        </div>
+      </section>
+
+            <div class="qr-box">
+              <div class="qr-label">LINEもdiscordも分からない場合は、こちらのQRコードを読み取って申請してください。</div>
+              <img src="./image/IMG_8548.gif" alt="EXDプレゼント用 サンタクロースQRコード" class="qr-image">
+            </div>
+          </div>
+
+    </main>
+
+    <footer class="footer">
+      Copyright 2026 Pure Green All Rights Reserved.
+    </footer>
+  </div>
+</div>
+
+</body>
+</html>

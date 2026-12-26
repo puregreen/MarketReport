@@ -139,6 +139,22 @@
     .highlight-red { color: #e74c3c; font-size: 20px; }
     .highlight-blue { color: #2980b9; font-size: 20px; }
 
+    input:disabled { background-color: #ecf0f1; color: #95a5a6; }
+    .sub { font-size: 10px; font-weight: normal; color: #666; }
+
+    /* 確認メッセージ */
+    .check-msg {
+        padding: 12px 14px;
+        font-size: 13px;
+        line-height: 1.7;
+        border-top: 1px solid #dcdde1;
+        background-color: #e8f5e9;
+        color: #1e6b34;
+        font-weight: bold;
+    }
+    .check-msg.warn { background-color: #fdecea; color: #c0392b; }
+    .note { margin: 0 15px 5px 15px; font-size: 11.5px; line-height: 1.7; color: #666; }
+
     /* レバレッジ用のハイブリッド入力 */
     .hybrid-input-group {
         display: flex;
@@ -181,15 +197,15 @@
                 <div class="cell-input"><input type="number" id="totalFund" value="500000" oninput="calculate()"></div>
             </div>
             <div class="data-cell">
-                <div class="cell-label">1口座分配率 (%)</div>
+                <div class="cell-label">1口座分配率 (%)<div class="sub">口座数で自動（変更もOK）</div></div>
                 <div class="cell-input"><input type="number" id="allocationRate" value="25" oninput="calculate()"></div>
             </div>
             <div class="data-cell">
                 <div class="cell-label">取引口座数</div>
-                <div class="cell-input"><input type="number" id="accountCount" value="4" oninput="calculate()"></div>
+                <div class="cell-input"><input type="number" id="accountCount" value="4" min="1" step="1" oninput="syncAllocation()"></div>
             </div>
             <div class="data-cell">
-                <div class="cell-label">損切判定</div>
+                <div class="cell-label">損切判定<br><span class="sub">自動＝値段の0.5%</span></div>
                 <div class="cell-input">
                     <select id="slType" onchange="calculate()">
                         <option value="auto">自動判定</option>
@@ -260,7 +276,7 @@
                 </div>
             </div>
             <div class="data-cell" style="background-color: #f9ebea;">
-                <div class="cell-label" style="background-color: #f5b7b1;">許容損失額(証拠金)</div>
+                <div class="cell-label" style="background-color: #f5b7b1;">許容損失額(損の上限)</div>
                 <div class="calc-result highlight-red" id="resAcceptableLoss">0</div>
             </div>
         </div>
@@ -283,8 +299,8 @@
                 <div class="cell-input"><input type="number" id="entryPrice" value="158.802" step="0.001" oninput="calculate()"></div>
             </div>
             <div class="data-cell">
-                <div class="cell-label">リスク許容係数</div>
-                <div class="cell-input"><input type="number" id="riskCoef" value="10" oninput="calculate()"></div>
+                <div class="cell-label">リスク許容係数<br><span class="sub">1＝基準、2＝損の上限が2倍</span></div>
+                <div class="cell-input"><input type="number" id="riskCoef" value="1" min="0" step="0.1" oninput="calculate()"></div>
             </div>
             <div class="data-cell" style="background-color: #f9ebea;">
                 <div class="cell-label" style="background-color: #f5b7b1;">損切ライン</div>
@@ -299,6 +315,43 @@
                 <div class="calc-result" id="resSlPips">0.0</div>
             </div>
         </div>
+    </div>
+
+    <div class="block">
+        <div class="block-title">エントリー前の確認</div>
+        <div class="data-grid">
+            <div class="data-cell" style="background-color: #f9ebea;">
+                <div class="cell-label" style="background-color: #f5b7b1;">損切になった時の損 (1口座)</div>
+                <div class="calc-result highlight-red" id="resLoss">0</div>
+            </div>
+            <div class="data-cell">
+                <div class="cell-label">全体資金に対する割合</div>
+                <div class="calc-result" id="resLossRate">0%</div>
+            </div>
+            <div class="data-cell">
+                <div class="cell-label">取引する通貨の量</div>
+                <div class="calc-result" id="resUnits">0</div>
+            </div>
+            <div class="data-cell">
+                <div class="cell-label">必要証拠金 (円)</div>
+                <div class="calc-result" id="resMargin">0</div>
+            </div>
+            <div class="data-cell">
+                <div class="cell-label">全口座が同時に損切 (円)</div>
+                <div class="calc-result" id="resAllLoss">0</div>
+            </div>
+            <div class="data-cell">
+                <div class="cell-label">全口座の損の割合</div>
+                <div class="calc-result" id="resAllRate">0%</div>
+            </div>
+        </div>
+        <div class="check-msg" id="resMsg"></div>
+    </div>
+
+    <div class="note">
+        ※ドル円など「円」がつく通貨ペア専用です（1pips＝0.01円）。<br>
+        ※スプレッド・手数料や、急な動きで損切の値段がずれる分は入っていません。<br>
+        ※推奨ロット数は計算上の上限です。取引をすすめるものではありません。
     </div>
 
     <div class="footer-bar"></div>
@@ -341,10 +394,22 @@
     }
 
     // メインの計算ロジック
+    // 口座数を変えたら、分配率を「100% ÷ 口座数」で入れ直す（小数第2位で切り捨て）
+    function syncAllocation() {
+        const n = Math.floor(parseFloat(document.getElementById('accountCount').value) || 0);
+        if (n >= 1) {
+            document.getElementById('allocationRate').value = Math.floor(10000 / n) / 100;
+        }
+        calculate();
+    }
+
     function calculate() {
         const totalFund = parseFloat(document.getElementById('totalFund').value) || 0;
         const allocationRate = parseFloat(document.getElementById('allocationRate').value) || 0;
+        const accountCount = Math.max(0, Math.floor(parseFloat(document.getElementById('accountCount').value) || 0));
         const slType = document.getElementById('slType').value;
+        // 自動判定の時は、手動のpips欄を使わないので入力できないようにする
+        document.getElementById('manualSlPips').disabled = (slType === 'auto');
         const manualSlPips = parseFloat(document.getElementById('manualSlPips').value) || 0;
         const secureRate = parseFloat(document.getElementById('secureRate').value) || 0;
         const riskRate = parseFloat(document.getElementById('riskRate').value) || 0;
@@ -359,35 +424,69 @@
         // 資金計算
         const fundPerAccount = totalFund * (allocationRate / 100);
         const tradeableFund = fundPerAccount * (secureRate / 100);
-        const acceptableLoss = tradeableFund * (riskRate / 100);
+        // リスク許容係数を増やすと、損の上限（＝ロット数とリスク）が同じ倍率で増える
+        const acceptableLoss = tradeableFund * (riskRate / 100) * riskCoef;
 
-        // 推奨ロット計算: (許容損失額 * レバレッジ) / (エントリー値 * 通貨量)
-        let recommendedLots = (acceptableLoss * leverage) / (entryPrice * volumePerLot);
-        recommendedLots = Math.round(recommendedLots * 100) / 100;
-
-        // 損切幅 (pips) と距離 (JPY) 
-        let slPips = 0;
+        // 損切幅 (pips) と距離 (円)。円がつくペアは 1pips = 0.01円
+        const PIP = 0.01;
         let slDistanceJpy = 0;
-
         if (slType === 'auto') {
-            slDistanceJpy = (entryPrice / leverage) * riskCoef;
-            slPips = slDistanceJpy * 100;
+            // 値段の0.5%。係数やレバレッジを変えても損切幅は変わらない
+            const AUTO_SL_RATE = 0.005;
+            slDistanceJpy = entryPrice * AUTO_SL_RATE;
         } else {
-            slPips = manualSlPips;
-            slDistanceJpy = slPips / 100;
+            slDistanceJpy = manualSlPips * PIP;
         }
+        const slPips = slDistanceJpy / PIP;
+
+        // 推奨ロット計算: 許容損失額 ÷ (損切幅 * 通貨量)。上限を超えないよう 0.01 単位で切り捨て
+        const floorLot = (lot) => Math.floor(lot * 100 + 1e-9) / 100;
+        const marginPerLot = (entryPrice * volumePerLot) / leverage;
+        const lotsByLoss = slDistanceJpy > 0 ? floorLot(acceptableLoss / (slDistanceJpy * volumePerLot)) : 0;
+        const lotsByMargin = floorLot(tradeableFund / marginPerLot); // 確保目安の範囲で持てる量
+        const recommendedLots = Math.max(0, Math.min(lotsByLoss, lotsByMargin));
+        const units = recommendedLots * volumePerLot;
 
         // 損切ライン計算
-        let slLine = 0;
-        if (positionType === 'buy') {
-            slLine = entryPrice - slDistanceJpy;
+        const slLine = positionType === 'buy' ? entryPrice - slDistanceJpy : entryPrice + slDistanceJpy;
+
+        // 1pipsの損益・損切になった時の損・必要証拠金
+        const profitPerPip = units * PIP;
+        const lossAtSl = units * slDistanceJpy;
+        const lossRate = totalFund > 0 ? (lossAtSl / totalFund) * 100 : 0;
+        const margin = recommendedLots * marginPerLot;
+
+        // 全口座で同じ取引をして、同時に損切になった場合
+        const allLoss = lossAtSl * accountCount;
+        const allRate = totalFund > 0 ? (allLoss / totalFund) * 100 : 0;
+        const allocated = allocationRate * accountCount;
+
+        // 確認メッセージ
+        let msg = '', warn = true;
+        if (riskCoef <= 0) {
+            msg = '⚠️ リスク許容係数は0より大きい数字を入れてください。';
+        } else if (slDistanceJpy <= 0) {
+            msg = '⚠️ 損切の幅を入れてください。損切なしでは量を計算できません。';
+        } else if (slLine <= 0) {
+            msg = '⚠️ 損切の幅が大きすぎます。pipsを見直してください。';
+        } else if (recommendedLots < 0.01) {
+            msg = '⚠️ この条件では0.01ロットでも損の上限を超えます。通貨量を小さくするか、損切の幅を見直すか、見送りましょう。';
+        } else if (lotsByMargin < lotsByLoss) {
+            msg = '⚠️ 証拠金が足りる範囲まで、ロット数を減らしています。' + (lossRate > 1.0001 ? '1回の損は全体資金の1%を超えています。' : '');
+        } else if (lossRate > 1.0001) {
+            msg = '⚠️ 1回の損が全体資金の1%を超えています。係数か許容リスクを下げましょう。';
         } else {
-            slLine = entryPrice + slDistanceJpy;
+            msg = '✅ 1回の損は、全体資金の1%以内です。';
+            warn = false;
         }
 
-        // 1pipsの損益計算
-        let profitPerPip = (recommendedLots * volumePerLot) / 1000;
-        profitPerPip = Math.round(profitPerPip);
+        if (accountCount < 1) {
+            msg = '⚠️ 取引口座数は1以上を入れてください。';
+            warn = true;
+        } else if (allocated > 100.0001) {
+            msg += '\n⚠️ 分配率×口座数が' + fmt(allocated) + '%です。全体の資金（100%）を超えないようにしましょう。';
+            warn = true;
+        }
 
         // 出力
         document.getElementById('resFund').innerText = fmt(fundPerAccount);
@@ -395,7 +494,16 @@
         document.getElementById('resLot').innerText = fmt(recommendedLots, 2);
         document.getElementById('resSlLine').innerText = fmt(slLine, 3);
         document.getElementById('resPipValue').innerText = fmt(profitPerPip);
-        document.getElementById('resSlPips').innerText = fmt(slPips, 3);
+        document.getElementById('resSlPips').innerText = fmt(slPips, 1);
+        document.getElementById('resLoss').innerText = fmt(lossAtSl);
+        document.getElementById('resLossRate').innerText = fmt(lossRate, 2) + '%';
+        document.getElementById('resUnits').innerText = fmt(units);
+        document.getElementById('resMargin').innerText = fmt(margin);
+        document.getElementById('resAllLoss').innerText = fmt(allLoss);
+        document.getElementById('resAllRate').innerText = fmt(allRate, 2) + '%';
+        const msgBox = document.getElementById('resMsg');
+        msgBox.innerText = msg;
+        msgBox.className = warn ? 'check-msg warn' : 'check-msg';
     }
 
     // 初回読み込み時に実行

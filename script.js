@@ -37,125 +37,63 @@ window.onload = function() {
     fetchAndRenderData();
 };
 
-// 2. 強弱メーターAPI取得・フォールバック機能
-async function fetchAndRenderData() {
+// 2. 強弱メーター（レポートの表の「日%」から描く。外部のデータは使わない）
+//    表にない通貨は、HTMLの strength-meter-box の data-extra に書いた値を使う
+//    例: data-extra="USDCHF:+0.34, USDCAD:+0.11, NZDUSD:-0.44, USDCNH:+0.06, USDKRW:+0.53"
+function fetchAndRenderData() {
     const btn = document.getElementById('updateBtn');
     const status = document.getElementById('statusText');
     const container = document.getElementById('api-chart-container');
-    
-    if(!btn || !status || !container) return; // エラー防止
-
-    btn.disabled = true;
-    btn.textContent = '取得中...';
-    status.innerHTML = '最新データを分析中...';
+    if (!status || !container) return; // エラー防止
+    if (btn) btn.style.display = 'none'; // レポート発行時点の値なので、取得ボタンは使わない
     container.innerHTML = '';
 
-    let results = [];
-    let apiFailed = false;
-    let fiatSuccess = false;
-    let isMarketClosed = false;
+    const values = { USD: 0 }; // ドルを基準（0%）にする
+    const toNumber = text => {
+        const m = String(text).replace(/[−–]/g, '-').replace('＋', '+').match(/[+-]?\d+(\.\d+)?/);
+        return m ? parseFloat(m[0]) : NaN;
+    };
+    // USDJPYのようにドルが先のペアは、上がると相手の通貨が弱い＝符号を逆にする
+    const addPair = (pair, change) => {
+        if (isNaN(change)) return;
+        const m = pair.toUpperCase().match(/(USD)(JPY|CHF|CAD|CNH|CNY|KRW)|(EUR|GBP|AUD|NZD|XAU|BTC)(USD)/);
+        if (!m) return;
+        if (m[1]) values[m[2] === 'CNY' ? 'CNH' : m[2]] = change === 0 ? 0 : -change;
+        else values[m[3]] = change;
+    };
 
-    // BTC/XAU取得
-    try {
-        const btcRes = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT');
-        if (btcRes.ok) {
-            const btcData = await btcRes.json();
-            results.push({ symbol: 'BTC', changePercent: parseFloat(btcData.priceChangePercent) });
-        }
-    } catch (e) {}
-
-    try {
-        const xauRes = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=PAXGUSDT');
-        if (xauRes.ok) {
-            const xauData = await xauRes.json();
-            results.push({ symbol: 'XAU', changePercent: parseFloat(xauData.priceChangePercent) });
-        }
-    } catch (e) {}
-
-    // 法定通貨取得
-    try {
-        const latestRes = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json');
-        if (latestRes.ok) {
-            const latestData = await latestRes.json();
-            const usdLatest = latestData.usd;
-            const baseDate = new Date(latestData.date);
-
-            let pastData = null;
-            for (let i = 1; i <= 10; i++) {
-                const d = new Date(baseDate);
-                d.setDate(d.getDate() - i);
-                const dateStr = d.toISOString().split('T')[0];
-                try {
-                    const pastRes = await fetch(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@${dateStr}/v1/currencies/usd.json`);
-                    if (pastRes.ok) {
-                        const pastJson = await pastRes.json();
-                        if (pastJson.usd && Math.abs(((usdLatest.jpy / pastJson.usd.jpy) - 1) * 100) > 0.05) {
-                            pastData = pastJson.usd;
-                            break;
-                        }
-                    }
-                } catch (e) {}
-            }
-
-            if (usdLatest && pastData) {
-                const fiatSymbols = ['eur', 'jpy', 'gbp', 'aud', 'chf', 'cad', 'nzd', 'cny', 'krw'];
-                const displayNames = {'eur':'EUR','jpy':'JPY','gbp':'GBP','aud':'AUD','chf':'CHF','cad':'CAD','nzd':'NZD','cny':'CNH','krw':'KRW'};
-                fiatSymbols.forEach(sym => {
-                    if (usdLatest[sym] && pastData[sym]) {
-                        const change = ((pastData[sym] / usdLatest[sym]) - 1) * 100;
-                        results.push({ symbol: displayNames[sym], changePercent: change });
-                    }
-                });
-                results.push({ symbol: 'USD', changePercent: 0 });
-                fiatSuccess = true;
-            } else { isMarketClosed = true; }
-        } else { apiFailed = true; }
-    } catch (e) { apiFailed = true; }
-
-    // 【最終手段】APIがダメなら表からスクレイピング
-    if (!fiatSuccess || results.length < 5 || isMarketClosed) {
-        status.innerHTML = '<span style="color:#e67e22; font-weight:bold;">※API更新前のため、サマリー表の数値からグラフを生成しました</span>';
-        results = []; 
-        const rows = document.querySelectorAll('.summary-detail-table tbody tr');
-        rows.forEach(row => {
-            const cells = row.querySelectorAll('td');
-            if(cells.length < 5) return;
-            const symbolText = cells[0].textContent;
-            
-            // 最新のHTML構造に合わせて4番目のセル(前日比)を取得
-            let changeText = cells[3].textContent;
-            // もし「現在値」などが入っていたら5番目のセルを見る
-            if(changeText.indexOf('%') === -1 && cells.length > 4) {
-                changeText = cells[4].textContent;
-            }
-
-            const changeVal = parseFloat(changeText.replace('%', '').replace('+', ''));
-            if (isNaN(changeVal)) return;
-
-            if (symbolText.includes('EURUSD')) results.push({ symbol: 'EUR', changePercent: changeVal });
-            if (symbolText.includes('GBPUSD')) results.push({ symbol: 'GBP', changePercent: changeVal });
-            if (symbolText.includes('AUDUSD')) results.push({ symbol: 'AUD', changePercent: changeVal });
-            if (symbolText.includes('BTCUSD')) results.push({ symbol: 'BTC', changePercent: changeVal });
-            if (symbolText.includes('XAUUSD')) results.push({ symbol: 'XAU', changePercent: changeVal });
-            if (symbolText.includes('USDJPY')) results.push({ symbol: 'JPY', changePercent: -changeVal }); 
-            if (symbolText.includes('DXY')) results.push({ symbol: 'USD', changePercent: changeVal }); 
+    // サマリー表の「日%」の列を、見出しの名前で探す
+    const table = document.querySelector('.summary-detail-table');
+    if (table) {
+        const heads = Array.from(table.querySelectorAll('thead th')).map(th => th.textContent.trim());
+        const col = heads.findIndex(h => /日[%％]|前日比|騰落率/.test(h));
+        table.querySelectorAll('tbody tr').forEach(row => {
+            const cells = Array.from(row.querySelectorAll('td'));
+            if (cells.length < 3) return;
+            const cell = col >= 0 && /[%％]/.test(cells[col] ? cells[col].textContent : '') ? cells[col] : cells.find(c => /^\s*[+\-−]?\d+(\.\d+)?\s*[%％]\s*$/.test(c.textContent));
+            if (cell) addPair(cells[0].textContent, toNumber(cell.textContent));
         });
-        if (!results.find(r => r.symbol === 'USD')) {
-            results.push({ symbol: 'USD', changePercent: 0.00 });
-        }
-    } else {
-        const now = new Date();
-        status.innerHTML = `最終更新: ${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`;
     }
 
-    if (results.length > 0) {
-        results.sort((a, b) => b.changePercent - a.changePercent);
-        renderChart(results);
-    } else {
-        status.innerHTML = '<span style="color:#e74c3c;">データ生成失敗</span>';
+    // 表にない通貨
+    const box = document.querySelector('.strength-meter-box');
+    const extra = box && box.dataset.extra ? box.dataset.extra : '';
+    extra.split(/[,、]/).forEach(part => {
+        const [pair, change] = part.split(/[:：]/);
+        if (pair && change) addPair(pair, toNumber(change));
+    });
+
+    const results = Object.keys(values).map(k => ({ symbol: k, changePercent: values[k] }));
+    if (results.length < 2) {
+        status.innerHTML = '<span style="color:#e74c3c;">サマリー表の「日%」を読み取れませんでした</span>';
+        return;
     }
-    btn.disabled = false;
-    btn.textContent = '🔄 最新データ取得';
+    const issued = document.getElementById('report-content');
+    const m = issued && issued.textContent.match(/発行日[:：]\s*(?:\d+年)?(\d+)月(\d+)日\s*(\d+:\d+)/);
+    status.textContent = m ? `前日比（${m[1]}/${m[2]} ${m[3]}現在）` : '前日比（レポート発行時点）';
+
+    results.sort((a, b) => b.changePercent - a.changePercent);
+    renderChart(results);
 }
 
 function renderChart(data) {
